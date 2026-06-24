@@ -1,0 +1,807 @@
+/* ==========================================================================
+   1. RESET Y CONFIGURACIÓN GENERAL
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+    width: 100vw;
+    scroll-snap-type: y mandatory; 
+}
+
+/* ==========================================================================
+   2. NAVBAR ESTILO KAMUI
+   ========================================================================== */
+.kamui-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 60%, rgba(0, 0, 0, 0));
+    border-bottom: 2px solid #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.nav-logo {
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: #00ff66;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.6);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 40px;
+}
+
+.menu-item {
+    color: #a39eb8;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.menu-item:hover, .menu-item.active {
+    color: #fffb00;
+    text-shadow: 0 0 8px rgba(255, 251, 0, 0.8);
+}
+
+.nav-links-disabled {
+    color: #312b3d;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: default;
+}
+
+.btn-audio-toggle {
+    background: transparent;
+    border: 1px solid #ff007f;
+    color: #ffffff;
+    padding: 8px 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-audio-toggle:hover {
+    background-color: #ff007f;
+    box-shadow: 0 0 15px #ff007f;
+}
+
+/* ==========================================================================
+   3. CAPA GRÁFICA NEÓN
+   ========================================================================== */
+.welcome-frame {
+    height: 100vh;
+    width: 100vw;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    background-color: #000000;
+}
+
+.neon-graphics-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.neon-icon {
+    position: absolute;
+    font-size: 2.8rem;
+    user-select: none;
+}
+
+.pink-glow {
+    color: #ff007f;
+    text-shadow: 0 0 10px #ff007f, 0 0 25px #ff007f, 0 0 40px #ff007f;
+}
+.blue-glow {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 25px #00ffff, 0 0 40px #00ffff;
+}
+.yellow-glow {
+    color: #fffb00;
+    text-shadow: 0 0 10px #fffb00, 0 0 25px #fffb00, 0 0 40px #fffb00;
+}
+.green-glow {
+    color: #00ff66;
+    text-shadow: 0 0 10px #00ff66, 0 0 25px #00ff66, 0 0 40px #00ff66;
+}
+
+.heart { animation: pulse 2s infinite ease-in-out; }
+.star { animation: blink 1.5s infinite ease-in-out; }
+.flower { animation: twist 4s infinite ease-in-out; }
+
+.neon-icon:nth-child(2) { animation-delay: 0.5s; }
+.neon-icon:nth-child(4) { animation-delay: 0.3s; }
+.neon-icon:nth-child(7) { animation-delay: 0.8s; }
+
+/* ==========================================================================
+   4. ANIMACIONES KEYFRAMES
+   ========================================================================== */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.15); filter: brightness(1.3); }
+}
+@keyframes blink {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+@keyframes twist {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.05); }
+}
+@keyframes borderFlicker {
+    0%, 100% { opacity: 0.8; border-color: rgba(255, 0, 127, 0.5); }
+    50% { opacity: 1; border-color: rgba(0, 255, 255, 0.8); box-shadow: inset 0 0 25px rgba(0, 255, 255, 0.2); }
+}
+
+/* ==========================================================================
+   5. DEGRADADOS Y BORDES DE INTERFAZ
+   ========================================================================== */
+.shapes-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+.neon-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.2;
+}
+.circle-blue { width: 300px; height: 300px; background-color: #00ffff; top: 10%; left: 5%; }
+.triangle-pink { width: 400px; height: 400px; background-color: #ff007f; bottom: -10%; right: -5%; }
+.flare-green { width: 250px; height: 250px; background-color: #00ff66; bottom: 15%; left: -5%; }
+
+.screen-border {
+    position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 2px dashed rgba(255, 0, 127, 0.4);
+    pointer-events: none;
+    z-index: 90;
+    animation: borderFlicker 3s infinite alternate ease-in-out;
+}
+
+/* ==========================================================================
+   6. TEXTOS CENTRALES
+   ========================================================================== */
+.frame-content {
+    z-index: 10;
+    max-width: 1000px;
+}
+.tagline-chicha {
+    color: #00ff66;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+}
+.main-title-chicha {
+    font-family: 'Permanent Marker', sans-serif;
+    font-size: 6.5rem;
+    font-weight: 900;
+    color: #fffb00;
+    letter-spacing: 4px;
+    line-height: 1.05;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    text-shadow: 
+        4px 4px 0px #ff007f, 
+        8px 8px 0px #ff007f, 
+        12px 12px 0px #00ffff, 
+        16px 16px 0px #00ffff,
+        20px 20px 0px #000000,
+        24px 24px 30px rgba(255, 0, 127, 0.6);
+}
+.sub-description {
+    font-size: 1.2rem;
+    color: #d1cae6;
+    line-height: 1.8;
+    font-weight: 600;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+}
+.btn-enter-experience {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ff007f;
+    padding: 18px 45px;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+}
+.btn-enter-experience:hover {
+    background-color: #fffb00;
+    color: #000000;
+    border-color: #fffb00;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 30px #fffb00;
+}
+
+/* ==========================================================================
+   7. FRAME 2: HISTORIA Y REPRODUCTOR
+   ========================================================================== */
+.history-frame {
+    height: 100vh;
+    width: 100vw;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    background-color: #0d0914;
+    background-image: radial-gradient(circle at 80% 20%, rgba(255, 0, 127, 0.08), transparent 50%),
+                      radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.08), transparent 50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 60px;
+    position: relative;
+    border-top: 3px solid #ff007f;
+    box-shadow: 0 -10px 30px rgba(255, 0, 127, 0.2);
+}
+.history-container {
+    display: table;
+    width: 100%;
+    max-width: 1200px;
+    border-collapse: separate;
+    border-spacing: 40px 0;
+}
+.history-left, .history-right {
+    display: table-cell;
+    vertical-align: middle;
+    width: 50%;
+}
+.cover-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 30px auto;
+}
+.song-cover {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    border: 3px solid #00ff66;
+    display: block;
+    box-shadow: 0 15px 35px rgba(0, 255, 102, 0.2);
+    transition: transform 0.4s ease;
+}
+.cover-wrapper:hover .song-cover {
+    transform: scale(1.03) rotate(-1deg);
+}
+.cover-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 24px;
+    box-shadow: inset 0 0 20px rgba(0, 255, 102, 0.4);
+    pointer-events: none;
+}
+.music-player-box {
+    background: rgba(26, 18, 38, 0.85);
+    border: 2px solid #00ffff;
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 420px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+}
+.player-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #a39eb8;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+.player-status {
+    color: #00ff66;
+    animation: blink 1s infinite;
+}
+.track-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background-color: #251b35;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(90deg, #00ffff, #ff007f);
+    border-radius: 3px;
+}
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.play-anchor { text-decoration: none; }
+.control-btn {
+    background: transparent;
+    border: 1px solid #312b3d;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+.play-btn {
+    background-color: #ff007f;
+    border-color: #ff007f;
+    padding: 10px 28px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px #ff007f;
+}
+.play-btn:hover {
+    background-color: #fffb00;
+    border-color: #fffb00;
+    color: #000000;
+    box-shadow: 0 0 20px #fffb00;
+    transform: scale(1.05);
+}
+.control-btn:not(.play-btn):hover {
+    border-color: #00ffff;
+    color: #00ffff;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+.text-card-chicha {
+    background: rgba(18, 11, 28, 0.6);
+    border-left: 5px solid #fffb00;
+    padding: 35px;
+    border-radius: 0 20px 20px 0;
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.5);
+}
+.section-subtitle {
+    color: #ff007f;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+}
+.history-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #d1cae6;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.highlight-text {
+    font-size: 1.3rem;
+    color: #ffffff;
+}
+.neon-keyword {
+    color: #00ff66;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.6);
+}
+.song-reveal-badge {
+    margin-top: 35px;
+    padding: 15px 20px;
+    background: rgba(255, 0, 127, 0.1);
+    border: 1px dashed #ff007f;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: inline-block;
+}
+.song-name-glow {
+    color: #fffb00;
+    font-family: 'Permanent Marker', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0px #ff007f;
+    margin-left: 5px;
+}
+/* ==========================================================================
+   FRAME 3: FLIP CARDS DESIGN (ESTILO CHICHA NEÓN)
+   ========================================================================== */
+
+.cards-frame {
+    min-height: 100vh;
+    background-color: #0d0214; /* Fondo oscuro místico */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+}
+
+.cards-frame-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 3rem;
+    color: #fffb00; /* Amarillo chicha */
+    text-shadow: 0 0 10px #fffb00, 0 0 30px #ff007f;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.cards-frame-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    color: #00f0ff; /* Sian neón */
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-shadow: 0 0 8px #00f0ff;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Contenedor de las 3 tarjetas */
+.flip-cards-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Estructura 3D de la tarjeta */
+.flip-card {
+    background-color: transparent;
+    width: 300px;
+    height: 420px;
+    perspective: 1000px; /* Habilita el efecto 3D */
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+/* Clase que se activa con el click mediante JavaScript */
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Estilos compartidos por ambas caras */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Oculta la cara opuesta */
+    backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    box-sizing: border-box;
+    border: 3px solid transparent;
+}
+
+/* CARA FRONTAL */
+.flip-card-front {
+    background: linear-gradient(145deg, #18052c, #090112);
+}
+
+/* Brillos de Neón para los bordes frontales */
+.card-purple-glow { border-color: #bd00ff; box-shadow: 0 0 15px rgba(189, 0, 255, 0.4); }
+.card-pink-glow { border-color: #ff007f; box-shadow: 0 0 15px rgba(255, 0, 127, 0.4); }
+.card-blue-glow { border-color: #00f0ff; box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
+
+/* Contenedor de la Imagen */
+.card-image-placeholder {
+    width: 100%;
+    height: 60%;
+    background-color: #250b3e;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px dashed #ff007f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-img-content {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-front-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.8rem;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin: 15px 0 5px 0;
+}
+
+.click-hint {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: #8b8599;
+    font-weight: 700;
+}
+
+/* CARA TRASERA */
+.flip-card-back {
+    background: linear-gradient(145deg, #ff007f, #70003c); /* Fondo neón encendido al dar la vuelta */
+    transform: rotateY(180deg);
+    color: #ffffff;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.6);
+}
+
+.card-back-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2rem;
+    color: #fffb00;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 15px;
+}
+
+.card-back-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 500;
+    text-align: justify;
+}
+
+/* ==========================================================================
+   FRAME 4: LYRICS CHICHA DESIGN
+   ========================================================================== */
+
+.lyrics-frame {
+    min-height: 100vh;
+    background-color: #12021a; /* Fondo oscuro morado/negro */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    box-sizing: border-box;
+    overflow: hidden; /* Para que los iconos de neón no rompan la pantalla */
+}
+
+.lyrics-container {
+    max-width: 1100px;
+    width: 100%;
+    z-index: 2; /* Asegura que el texto esté por encima de los gráficos */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lyrics-title-chicha {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 4rem;
+    color: #ff007f; /* Fucsia neón de afiche */
+    text-shadow: 0 0 10px #ff007f, 0 0 30px #00f0ff, 0 0 50px #fffb00;
+    margin-bottom: 50px;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.lyrics-columns-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid #00f0ff;
+    border-radius: 20px;
+    padding: 40px;
+    box-sizing: border-box;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.lyrics-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+}
+
+.lyrics-verse {
+    font-family: 'Great Vibes', cursive; /* Aplica la tipografía manuscrita que elegiste */
+    font-weight: normal; /* Las fuentes manuscritas suelen verse mejor sin negrita forzada */
+    font-size: 2.5rem;   /* Aumentamos el tamaño para que las curvas se lean con claridad */
+    line-height: 1.4;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    margin-bottom: 15px;
+}
+
+.highlight-verse {
+    font-family: 'Great Vibes', cursive; /* Aplica la tipografía manuscrita */
+    font-size: 2.8rem;   /* Aumentamos aún más el tamaño para los coros destacados */
+    color: #fffb00;      /* Amarillo neón */
+    text-shadow: 0 0 8px rgba(255, 251, 0, 0.6);
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+/* Ajuste responsivo para celulares/pantallas pequeñas */
+@media (max-width: 768px) {
+    .lyrics-columns-wrapper {
+        grid-template-columns: 1fr; /* Se pone en 1 columna si la pantalla es pequeña */
+        padding: 20px;
+    }
+    .lyrics-title-chicha {
+        font-size: 3rem;
+        margin-bottom: 30px;
+    }
+}
+
+/* ==========================================================================
+   FRAME 5: CONCLUSION & CAROUSEL DESIGN
+   ========================================================================== */
+
+.conclusion-frame {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a022d 0%, #3d055a 100%); /* Fondo morado profundo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.conclusion-container {
+    max-width: 1200px;
+    width: 100%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* CARRUSEL ANIMADO */
+.images-carousel-area {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 2px solid #fffb00;
+    border-bottom: 2px solid #ff007f;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    width: calc(250px * 8); /* Ancho total de las 8 fotos */
+    animation: scrollCarousel 25s linear infinite;
+}
+
+.carousel-item {
+    width: 250px;
+    height: 180px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #00f0ff;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes scrollCarousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-250px * 4)); } /* Se mueve hasta la mitad para efecto infinito */
+}
+
+/* TARJETA DE DISCURSO FINAL */
+.final-speech-card {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 30px;
+    padding: 50px;
+    border: 4px solid #fffb00; /* Borde amarillo neón */
+    box-shadow: 0 0 40px rgba(255, 251, 0, 0.2);
+    text-align: center;
+}
+
+.final-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 3.5rem;
+    color: #ff823a; /* Naranja vibrante */
+    text-shadow: 0 0 10px #ff823a, 0 0 20px #fffb00;
+    margin-bottom: 30px;
+}
+
+.speech-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.speech-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.highlight-cyan { color: #00f0ff; text-shadow: 0 0 5px #00f0ff; }
+.highlight-yellow { color: #fffb00; }
+.highlight-fuchsia { color: #ff007f; font-size: 1.5rem; }
+
+.text-glow {
+    background: #fffb00;
+    color: #000;
+    padding: 0 10px;
+    border-radius: 5px;
+}
+
+.thank-you-note {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.5rem;
+    color: #00ff66; /* Verde neón */
+    margin-top: 40px;
+    text-shadow: 0 0 15px #00ff66;
+}

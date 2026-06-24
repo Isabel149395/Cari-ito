@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Peruvian Folk Song — Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Permanent+Marker&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <audio id="bg-music" src="BARETO_ Cariñito.mp3" loop></audio>
+
+    <nav class="kamui-navbar">
+        <div class="nav-logo">SONG</div>
+        <div class="nav-menu">
+            <a href="#welcome-section" class="menu-item active">HOME</a>
+            <a href="#history-section" class="menu-item">HISTORY</a>
+            <a href="#lyrics-section" class="nav-links-disabled">LYRICS</a>
+        </div>
+        <div class="nav-right">
+            <button class="btn-audio-toggle" id="nav-audio-btn">PLAY AUDIO 🎵</button>
+        </div>
+    </nav>
+
+    <section class="welcome-frame" id="welcome-section">
+        
+        <div class="neon-graphics-layer">
+            <div class="neon-icon heart pink-glow" style="top: 20%; left: 15%;">❤️</div>
+            <div class="neon-icon heart blue-glow" style="bottom: 25%; right: 15%;">❤️</div>
+            
+            <div class="neon-icon star yellow-glow" style="top: 15%; right: 25%;">⭐</div>
+            <div class="neon-icon star green-glow" style="bottom: 20%; left: 20%;">⭐</div>
+            <div class="neon-icon star pink-glow" style="top: 45%; left: 8%;">⭐</div>
+
+            <div class="neon-icon flower blue-glow" style="top: 25%; right: 10%;">🌺</div>
+            <div class="neon-icon flower pink-glow" style="bottom: 15%; left: 4%;">🌺</div>
+            <div class="neon-icon flower yellow-glow" style="bottom: 40%; right: 8%;">🌺</div>
+        </div>
+
+        <div class="shapes-bg">
+            <div class="neon-shape circle-blue"></div>
+            <div class="neon-shape triangle-pink"></div>
+            <div class="neon-shape flare-green"></div>
+        </div>
+        
+        <div class="frame-content">
+            <p class="tagline-chicha">✨ A BITTERSWEET PERUVIAN ANTHEM ✨</p>
+            
+            <h1 class="main-title-chicha">A PERUVIAN <br>FOLK SONG</h1>
+            
+            <p class="sub-description">
+                An anthem for those of us who enjoy the music of our country....
+            </p>
+
+            <div class="action-area">
+                <a href="#history-section" style="text-decoration: none;">
+                    <button class="btn-enter-experience">ENTER EXPERIENCE</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="screen-border"></div>
+    </section>
+
+    <section class="history-frame" id="history-section">
+        <div class="history-container">
+            
+            <div class="history-left">
+                <div class="cover-wrapper">
+                    <img src="cariñito.jpeg" alt="Bareto - Sodoma y Gamarra" class="song-cover">
+                    <div class="cover-glow"></div>
+                </div>
+                
+                <div class="music-player-box">
+                    <div class="player-top">
+                        <span class="player-status">PAUSED</span>
+                        <span class="player-timer">00:00 / 03:24</span>
+                    </div>
+                    <div class="track-title">CARIÑITO — BARETO</div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    
+                    <div class="player-controls">
+                        <button class="control-btn prev-btn">⏮️</button>
+                        <button class="control-btn play-btn" id="frame-play-btn">▶️ PLAY</button>
+                        <button class="control-btn next-btn">⏭️</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-right">
+                <div class="text-card-chicha">
+                    <h2 class="section-subtitle">THE ORIGIN</h2>
+                    <p class="history-text">
+                        Many people think this song is just a regular cumbia or chicha because we dance to it at every party. It is like a national anthem for us.
+                    </p>
+                    <p class="history-text highlight-text">
+                        However, after investigating, I discovered that this music is actually considered <span class="neon-keyword">urban folklore</span>.
+                    </p>
+                    <div class="song-reveal-badge">
+                        This legendary song is called <span class="song-name-glow">'Cariñito'</span>.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <section class="cards-frame" id="history-details-section">
+        <h2 class="cards-frame-title">DEEP INSIDE THE ANTHEM</h2>
+        <p class="cards-frame-subtitle">Click on each card to reveal its secrets ✨</p>
+
+        <div class="flip-cards-container">
+            
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front card-purple-glow">
+                        <div class="card-image-placeholder">
+                            <img src="autor.jpg" alt="Ángel Aníbal Rosado" class="card-img-content">
+                        </div>
+                        <h3 class="card-front-title">THE AUTHOR</h3>
+                        <span class="click-hint">CLICK TO FLIP 🔄</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3 class="card-back-title">Angel Anibal Rosado</h3>
+                        <p class="card-back-text">
+                            Created by this legendary composer in 1979 in Lima. The song was recorded in just a few hours with a very low budget, but it became an immediate boom that changed Peruvian music forever because it gave a voice to the immigrants.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front card-pink-glow">
+                        <div class="card-image-placeholder">
+                            <img src="migracion.jpg" alt="Migration Context" class="card-img-content">
+                        </div>
+                        <h3 class="card-front-title">THE MIGRATION</h3>
+                        <span class="click-hint">CLICK TO FLIP 🔄</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3 class="card-back-title">Historical Wave</h3>
+                        <p class="card-back-text">
+                            The history behind this song is very rich and deep. It was composed during a massive wave of migration. At that time, thousands of people from the Andes arrived in Lima, facing discrimination, loneliness, and a deep longing for their homes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front card-blue-glow">
+                        <div class="card-image-placeholder">
+                            <img src="fusion.png" alt="Musical Fusion" class="card-img-content">
+                        </div>
+                        <h3 class="card-front-title">THE FUSION</h3>
+                        <span class="click-hint">CLICK TO FLIP 🔄</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3 class="card-back-title">Melodic Identity</h3>
+                        <p class="card-back-text">
+                            The composer wanted to heal their pain, so he took the musical scales, the structural sadness, and the traditional lamento of the huayno, and fused it with the energy of electric guitars.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="lyrics-frame" id="lyrics-section">
+        
+        <div class="neon-graphics-layer">
+            <div class="neon-icon heart pink-glow" style="top: 15%; left: 10%;">❤️</div>
+            <div class="neon-icon heart blue-glow" style="bottom: 20%; right: 12%;">❤️</div>
+            <div class="neon-icon star yellow-glow" style="top: 10%; right: 20%;">⭐</div>
+            <div class="neon-icon star green-glow" style="bottom: 25%; left: 18%;">⭐</div>
+            <div class="neon-icon star pink-glow" style="top: 50%; left: 5%;">⭐</div>
+            <div class="neon-icon flower blue-glow" style="top: 30%; right: 8%;">🌺</div>
+            <div class="neon-icon flower pink-glow" style="bottom: 15%; left: 8%;">🌺</div>
+            <div class="neon-icon flower yellow-glow" style="bottom: 45%; right: 15%;">🌺</div>
+        </div>
+
+        <div class="lyrics-container">
+            <h2 class="lyrics-title-chicha">✨ CARIÑITO ✨</h2>
+            
+            <div class="lyrics-columns-wrapper">
+                
+                <div class="lyrics-column">
+                    <p class="lyrics-verse">Uy<br>Ahora sí<br>Upa</p>
+                    <p class="lyrics-verse">Lloro<br>Por quererte<br>Por amarte<br>Por desearte</p>
+                    <p class="lyrics-verse">Lloro<br>Por quererte<br>Por amarte<br>Por desearte</p>
+                </div>
+
+                <div class="lyrics-column">
+                    <p class="lyrics-verse highlight-verse">Ay, cariño<br>Ay, mi vida<br>Nunca, pero nunca me abandona cariñito<br>Nunca, pero nunca me abandona cariñito</p>
+                    <p class="lyrics-verse">No llores, oye<br>Qué<br>Hey</p>
+                    <p class="lyrics-verse">Lloro<br>Por quererte<br>Por amarte<br>Por desearte</p>
+                </div>
+
+                <div class="lyrics-column">
+                    <p class="lyrics-verse">Lloro<br>Por quererte<br>Por amarte<br>Por desearte</p>
+                    <p class="lyrics-verse highlight-verse">Ay, cariño<br>Ay, mi vida<br>Nunca, pero nunca me abandona cariñito<br>Nunca, pero nunca me abandona cariñito</p>
+                    <p class="lyrics-verse">Uy<br>Suavecito<br></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="conclusion-frame" id="impact-section">
+        
+        <div class="neon-graphics-layer">
+            <div class="neon-icon heart pink-glow" style="top: 10%; right: 5%;">❤️</div>
+            <div class="neon-icon star yellow-glow" style="bottom: 10%; left: 5%;">⭐</div>
+            <div class="neon-icon flower blue-glow" style="top: 50%; left: 2%;">🌺</div>
+        </div>
+
+        <div class="conclusion-container">
+            
+            <div class="images-carousel-area">
+                <div class="carousel-track">
+                    <div class="carousel-item"><img src="imagen1.jpg" alt="Peru Icon 1"></div>
+                    <div class="carousel-item"><img src="imagen2.jpg" alt="BTS Fans Peru"></div>
+                    <div class="carousel-item"><img src="imagen3.jpg" alt="Peru Icon 2"></div>
+                    <div class="carousel-item"><img src="imagen4.jpg" alt="Chicha Concert"></div>
+                    <div class="carousel-item"><img src="imagen5.jpg" alt="Peru Landscape"></div>
+                    <div class="carousel-item"><img src="imagen6.jpg" alt="Andean Culture"></div>
+                    <div class="carousel-item"><img src="imagen7.jpg" alt="Modern Lima"></div>
+                    <div class="carousel-item"><img src="imagen8.jpg" alt="Global Fans"></div>
+                </div>
+            </div>
+
+            <div class="final-speech-card">
+                <h2 class="final-title">FOLKLORE IS ALIVE</h2>
+                <div class="speech-content">
+                    <p class="speech-text">
+                        The lyrics express a powerful feeling of love and loyalty. It is so iconic that today, Peruvian fans even use this song to welcome global artists like <span class="highlight-cyan">BTS</span> to our country.
+                    </p>
+                    <p class="speech-text">
+                        I chose this theme to show that folklore is not just ancestral acoustic music or something frozen in the past. <span class="highlight-yellow">Folklore is a living way to project our culture and our identity as a country.</span>
+                    </p>
+                    <p class="speech-text highlight-fuchsia">
+                        Even if it uses loud, modern, or strident music, if it tells our story and lives in the hearts of the people, <span class="text-glow">IT IS FOLKLORE.</span>
+                    </p>
+                    <p class="thank-you-note">THANK YOU VERY MUCH! 🙏✨</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <script>
+        // Seleccionamos los elementos clave
+        const music = document.getElementById('bg-music');
+        const navPlayBtn = document.getElementById('nav-audio-btn');
+        const framePlayBtn = document.getElementById('frame-play-btn');
+        const playerStatus = document.querySelector('.player-status');
+        const progressBar = document.querySelector('.progress-bar-fill');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                
+                // Actualiza el botón de arriba (Navbar)
+                if (navPlayBtn) navPlayBtn.innerHTML = "PAUSE AUDIO ⏸️";
+                
+                // Actualiza el botón de abajo (Reproductor)
+                if (framePlayBtn) framePlayBtn.innerHTML = "⏸️ PAUSE";
+                
+                // Efectos visuales de tu reproductor
+                if (playerStatus) {
+                    playerStatus.innerHTML = "NOW PLAYING... 🎵";
+                    playerStatus.style.color = "#fffb00"; // Cambia al color amarillo neón de tu diseño
+                }
+                if (progressBar) {
+                    progressBar.style.animation = "loadingSim 5s infinite linear";
+                }
+            } else {
+                music.pause();
+                
+                // Restaura el botón de arriba
+                if (navPlayBtn) navPlayBtn.innerHTML = "PLAY AUDIO 🎵";
+                
+                // Restaura el botón de abajo
+                if (framePlayBtn) framePlayBtn.innerHTML = "▶️ PLAY";
+                
+                // Restaura el estado visual
+                if (playerStatus) {
+                    playerStatus.innerHTML = "PAUSED";
+                    playerStatus.style.color = ""; // Vuelve a su color original en CSS
+                }
+                if (progressBar) {
+                    progressBar.style.animation = "none";
+                }
+            }
+        }
+
+        // Conecta ambos botones al mismo evento click
+        if (navPlayBtn) navPlayBtn.addEventListener('click', toggleMusic);
+        if (framePlayBtn) framePlayBtn.addEventListener('click', toggleMusic);
+    </script>
+
+</body>
+</html>
